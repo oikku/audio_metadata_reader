@@ -8,6 +8,9 @@ class Mp4Metadata extends ParserTag {
   /// Main artist (`©ART`/`aART` depending on source).
   String? artist;
 
+  /// Main artist (`aART` depending on source).
+  String? albumArtist;
+
   /// Album name (`©alb`).
   String? album;
 

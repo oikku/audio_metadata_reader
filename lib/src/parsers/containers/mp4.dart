@@ -58,6 +58,7 @@ final supportedBox = [
   "pgap",
   "©nam",
   "©ART",
+  "aART",
   "©alb",
   "©cmt",
   "©day",
@@ -252,8 +253,18 @@ class MP4Parser extends TagParser<Mp4Metadata> {
       // `chpl` is a chapter list atom used by many MP4/M4A encoders.
       _parseChapterListBox(buffer.read(box.payloadSize));
     } else if (box.type[0] == "©" ||
-        ["gnre", "trkn", "disk", "tmpo", "cpil", "too", "covr", "pgap", "gen"]
-            .contains(box.type)) {
+        [
+          "gnre",
+          "trkn",
+          "disk",
+          "tmpo",
+          "cpil",
+          "too",
+          "covr",
+          "pgap",
+          "gen",
+          "aART"
+        ].contains(box.type)) {
       final boxName = (box.type[0] == "©") ? box.type.substring(1) : box.type;
 
       if (boxName == "covr" && !fetchImage) {
@@ -277,6 +288,9 @@ class MP4Parser extends TagParser<Mp4Metadata> {
             break;
           case "ART":
             tags.artist = value;
+            break;
+          case "aART":
+            tags.albumArtist = value;
             break;
           case "alb":
             tags.album = value;
